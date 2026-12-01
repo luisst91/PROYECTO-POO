@@ -232,4 +232,32 @@ public class ClienteApi {
     public String listarPartidas(String jugadorId) {
         return pedir("/partidas?jugadorId=" + jugadorId);
     }
+
+    /**
+     * Registra un nuevo jugador en la API (RF01).
+     * 
+     * @param nombre Nombre completo del jugador (1 a 80 caracteres).
+     * @param alias Alias único del jugador (3 a 20 caracteres: letras, números, - o _).
+     * @return El cuerpo de la respuesta en formato JSON con los datos del jugador creado, 
+     *         o {@code null} si hay error de validación o conflicto de alias.
+     */
+    public String registrarJugador(String nombre, String alias) {
+        String json = "{\"nombre\":\"" + nombre + "\",\"alias\":\"" + alias + "\"}";
+        HttpRequest peticion = HttpRequest.newBuilder()
+                .uri(URI.create(urlBase + "/jugadores"))
+                .header("Content-Type", "application/json")
+                .POST(HttpRequest.BodyPublishers.ofString(json))
+                .build();
+        return enviar(peticion);
+    }
+
+    /**
+     * Consulta al servidor la lista completa de jugadores registrados (RF01).
+     * 
+     * @return El cuerpo de la respuesta en formato JSON con el arreglo de jugadores, 
+     * o {@code null} si falla la conexión.
+     */
+    public String obtenerJugadores() {
+        return pedir("/jugadores");
+    }
 }
