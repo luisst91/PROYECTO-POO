@@ -610,5 +610,3 @@ public class Juego {
         return json.substring(inicioNumero, finNumero);
     }
 }
-    }
-}
